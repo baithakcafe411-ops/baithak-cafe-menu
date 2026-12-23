@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E0E10"/>
+<title>Baithak Cafe — Order Online</title>
+<meta name="description" content="Order from Baithak Cafe, Raipur. Har shaam ki ek baithak."/>
+<style>
+:root{--bg:#0E0E10;--card:#17171B;--tert:#222228;--text:#F6F1E7;--muted:#A19B8F;--gold:#D4AF37;--gold2:#EEDC82;--goldbg:#2A2416;--border:#2C2C33;--ok:#3DBE6B;--err:#F05A4F;--warn:#E5A93B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;padding-bottom:120px;font-size:15px;line-height:1.35}
+button{font-family:inherit;cursor:pointer}
+.hero{padding:22px 18px 14px;background:radial-gradient(120% 90% at 0% 0%,#2a2416 0%,var(--bg) 60%);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#E9C75A,#9C7B1F);display:flex;align-items:center;justify-content:center;color:#0E0E10;font-weight:900;font-size:26px;font-family:Georgia,serif;box-shadow:0 6px 20px rgba(212,175,55,.25)}
+h1{font-size:24px;font-weight:800;letter-spacing:.3px;font-family:Georgia,"Times New Roman",serif}
+.tag{color:var(--gold2);font-style:italic;font-size:14px;opacity:.9}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--goldbg);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+.sticky{position:sticky;top:0;background:rgba(14,14,16,.96);backdrop-filter:blur(8px);z-index:5;padding:10px 16px 6px;border-bottom:1px solid var(--border)}
+.search{width:100%;height:46px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:transparent;color:#CFC8BA;font-weight:600;font-size:14px}
+.chip.on{border-color:var(--gold);background:var(--goldbg);color:var(--gold2)}
+main{padding:14px 16px;display:grid;gap:12px;max-width:760px;margin:0 auto}
+.sec{font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--gold);text-transform:uppercase;margin-top:8px}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:12px;align-items:stretch}
+.item.off{opacity:.5}
+.ph{width:96px;height:96px;flex-shrink:0;border-radius:14px;object-fit:cover;background:var(--tert)}
+.phx{width:96px;height:96px;flex-shrink:0;border-radius:14px;background:linear-gradient(145deg,#25211a,#17171b);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:30px;font-family:Georgia,serif}
+.info{flex:1;min-width:0;display:flex;flex-direction:column}
+.name{font-weight:700;font-size:16px}
+.desc{color:var(--muted);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;gap:8px}
+.price{color:var(--gold);font-weight:800;font-size:16px}
+.badge{font-size:10px;font-weight:800;color:var(--gold2);background:var(--goldbg);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.na{font-size:12px;font-weight:700;color:var(--err)}
+.qty{display:flex;align-items:center;gap:6px;background:var(--goldbg);border:1px solid var(--gold);border-radius:12px;padding:2px}
+button.q{width:38px;height:38px;border-radius:10px;border:none;background:transparent;color:var(--gold2);font-size:22px;font-weight:700}
+button.add{height:40px;min-width:84px;padding:0 18px;border-radius:12px;border:1px solid var(--gold);background:var(--goldbg);color:var(--gold2);font-weight:800;font-size:14px}
+.n{min-width:20px;text-align:center;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.cta{display:block;width:100%;max-width:760px;margin:0 auto;height:58px;border:none;border-radius:16px;background:linear-gradient(180deg,#E3C04F,#C9A22C);color:#0E0E10;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(212,175,55,.25)}
+.cta:disabled{opacity:.45;box-shadow:none}
+.empty{color:var(--muted);text-align:center;padding:48px 16px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:grid;gap:12px}
+.ptitle{font-weight:800;font-size:17px}
+input,textarea,select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--tert);color:var(--text);padding:12px;font-size:16px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+label.l{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.muted{color:var(--muted);font-size:13px}
+.err{color:var(--err);font-weight:700;font-size:14px}
+.ok{color:var(--ok);font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:58px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--tert);color:var(--text)}
+.opt.on{border-color:var(--gold);background:var(--goldbg)}
+.opt:disabled{opacity:.45}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--muted);font-size:12px}
+.ico{font-size:22px;width:28px;text-align:center}
+.line{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:10px}
+.line:last-child{border-bottom:none;padding-bottom:0}
+.notebtn{background:none;border:none;color:var(--gold);font-size:13px;font-weight:700;padding:4px 0}
+.big{font-size:30px;font-weight:900;color:var(--gold);font-family:Georgia,serif}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border)}
+.step.done{color:var(--text)}.step.done .dot{background:var(--gold);border-color:var(--gold)}
+.step.cur{color:var(--gold2);font-weight:800}.step.cur .dot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.2)}
+.qr{width:100%;max-width:260px;margin:0 auto;display:block;border-radius:14px;background:#fff;padding:8px}
+.stat{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.s-paid{background:#173322;color:var(--ok)}.s-pend{background:#3a2c10;color:var(--warn)}.s-unp{background:var(--tert);color:var(--muted)}.s-bad{background:#3a1715;color:var(--err)}
+.link{background:none;border:none;color:var(--gold);font-weight:700;font-size:14px;padding:8px 0}
+.ghost{height:48px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:15px;width:100%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#2b2b31;color:var(--text);padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;display:none;max-width:90%}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--gold);animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{color:var(--muted);font-size:14px;text-align:center}
+</style></head><body>
+<div class="hero">
+  <div class="brand"><div class="logo">B</div><div><h1>Baithak Cafe</h1><div class="tag">Har shaam ki ek baithak.</div></div></div>
+  <div id="pillWrap"><span class="pill">⏳ Checking your table…</span></div>
+</div>
+<div class="sticky" id="sticky">
+  <input class="search" id="q" placeholder="Search chai, maggi, coffee…" autocomplete="off"/>
+  <div class="chips" id="chips"></div>
+</div>
+<main id="main"><div class="empty"><div class="spin" aria-hidden="true"></div><div class="loading" id="loadmsg">Connecting to the cafe…</div></div></main>
+<div class="bar"><button class="cta" id="cta" disabled>Your cart is empty</button></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script>
+const CFG = window.BAITHAK_CONFIG || {};
+const API = (CFG.apiBase || "").replace(/\/+$/, "");   // ONE configurable value (see config.js)
+const ORIGIN = API.replace(/\/api\/?$/, "");           // backend origin, for menu images / UPI QR
+const parts = location.pathname.split("/").filter(Boolean);
+const TABLE = parts[parts.length - 2] === "qr" ? parts[parts.length - 1] : (new URLSearchParams(location.search).get("table") || "");
+const CK = "bk_cart_" + (TABLE || "web"), OK = "bk_orders";
+let shop = null, cat = "all", q = "", view = "menu", cart = JSON.parse(localStorage.getItem(CK) || "{}");
+let form = JSON.parse(localStorage.getItem("bk_form") || "{}");
+let type = TABLE ? "dine_in" : (form.type || "takeaway"), pay = "", loc = null, quote = null, placing = false, pendingUuid = sessionStorage.getItem("bk_uuid_" + CK) || "";
+const $ = id => document.getElementById(id);
+const fmt = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2));
+const toast = m => { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2600); };
+const saveCart = () => localStorage.setItem(CK, JSON.stringify(cart));
+const item = id => shop.items.find(i => i.id === id);
+async function api(path, opts) {
+  if (!API) throw new Error("This page is missing its configuration (config.js). Please contact the cafe.");
+  const ctrl = new AbortController();
+  const slow = path.indexOf("/public/shop") === 0;   // first hit may have to wake the server
+  const timer = setTimeout(() => ctrl.abort(), slow ? 60000 : 30000);
+  let r;
+  try {
+    r = await fetch(API + path, Object.assign({}, opts, { signal: ctrl.signal }));
+  } catch (e) {
+    clearTimeout(timer);
+    if (e && e.name === "AbortError") throw new TypeError(slow ? "The cafe server is taking too long to wake up. Please try again." : "The request timed out. Please try again.");
+    if (e instanceof TypeError) throw new TypeError("Cannot reach the cafe server. Check your internet connection and try again."); // network failure (stays a TypeError so order placement retries)
+    throw e;
+  }
+  clearTimeout(timer);
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (!r.ok) { const m = typeof d.detail === "string" ? d.detail : Array.isArray(d.detail) ? "Please check the details you entered" : "Something went wrong"; throw new Error(m); }
+  return d;
+}
+
+async function load() {
+  if (!API) { $("main").innerHTML = '<div class="empty">This page is missing its configuration. Please contact the cafe.</div>'; return; }
+  $("main").innerHTML = '<div class="empty"><div class="spin" aria-hidden="true"></div><div class="loading" id="loadmsg">Connecting to the cafe…</div></div>';
+  const slowMsg = setTimeout(() => { const el = $("loadmsg"); if (el) el.textContent = "Waking up our server — the first visit can take up to a minute…"; }, 8000);
+  try {
+    shop = await api("/public/shop" + (TABLE ? "?table=" + encodeURIComponent(TABLE) : ""));
+    $("pillWrap").innerHTML = shop.table_number ? '<span class="pill">\uD83E\uDE91 Table ' + shop.table_number + ' \u00B7 Dine-in</span>' : '<span class="pill">\u23F1 Ready in about ' + shop.prep_minutes + ' min</span>';
+    Object.keys(cart).forEach(k => { const it = item(cart[k].item_id); if (!it || !it.available) delete cart[k]; });
+    saveCart();
+    const hash = location.hash.slice(1);
+    if (hash.startsWith("order=")) return showOrder(hash.slice(6));
+    if (hash === "track") return showTrack();
+    render();
+  } catch (e) {
+    clearTimeout(slowMsg);
+    const retry = API ? '<br/><br/><button class="ghost" onclick="load()">Try again</button>' : "";
+    $("main").innerHTML = '<div class="empty">' + esc(e.message) + retry + '</div>';
+    $("pillWrap").innerHTML = '<span class="pill">Baithak Cafe</span>';
+  } finally { clearTimeout(slowMsg); }
+}
+function lines() { return Object.entries(cart).map(([k, l]) => ({ key: k, ...l, it: item(l.item_id) })).filter(l => l.it); }
+function subtotal() { return lines().reduce((s, l) => s + l.it.price * l.qty, 0); }
+function count() { return lines().reduce((s, l) => s + l.qty, 0); }
+function qtyOf(id) { return lines().filter(l => l.item_id === id).reduce((s, l) => s + l.qty, 0); }
+function addItem(id) { const k = id + "|"; cart[k] = cart[k] || { item_id: id, qty: 0, note: "" }; cart[k].qty = Math.min(50, cart[k].qty + 1); saveCart(); }
+function decItem(id) { const l = lines().filter(x => x.item_id === id).pop(); if (!l) return; cart[l.key].qty--; if (cart[l.key].qty <= 0) delete cart[l.key]; saveCart(); }
+
+function render() {
+  view = "menu"; $("sticky").style.display = "";
+  if (!shop.online_enabled) { $("main").innerHTML = '<div class="empty">Online ordering is paused right now.<br/>Please order at the counter. \uD83D\uDE4F</div>'; $("cta").disabled = true; $("cta").textContent = "Ordering paused"; return; }
+  const withItems = shop.categories.filter(c => shop.items.some(i => i.category_id === c.id));
+  $("chips").innerHTML = ['<button class="chip ' + (cat === "all" ? "on" : "") + '" data-c="all">All</button>'].concat(withItems.map(c => '<button class="chip ' + (cat === c.id ? "on" : "") + '" data-c="' + c.id + '">' + esc(c.name) + '</button>')).join("");
+  document.querySelectorAll(".chip[data-c]").forEach(b => b.onclick = () => { cat = b.dataset.c; render(); });
+  const ql = q.trim().toLowerCase();
+  const match = i => (cat === "all" || i.category_id === cat) && (!ql || (i.name + " " + i.description + " " + i.combo_items).toLowerCase().includes(ql));
+  let html = "";
+  withItems.forEach(c => {
+    const its = shop.items.filter(i => i.category_id === c.id && match(i)).sort((a, b) => (b.available - a.available));
+    if (!its.length) return;
+    html += '<div class="sec">' + esc(c.name) + '</div>' + its.map(card).join("");
+  });
+  $("main").innerHTML = html || (shop.items.length ? '<div class="empty">No items match your search.</div>' : '<div class="empty">Our menu is being prepared. Please check back soon!</div>');
+  $("main").insertAdjacentHTML("beforeend", '<button class="link" onclick="showTrack()">\uD83D\uDD0E Track an existing order</button>');
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { addItem(b.dataset.p); render(); });
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { decItem(b.dataset.m); render(); });
+  const n = count(), cta = $("cta");
+  cta.disabled = n === 0; cta.textContent = n ? "View Cart \u00B7 " + n + " item" + (n > 1 ? "s" : "") + " \u00B7 " + fmt(subtotal()) : "Your cart is empty";
+  cta.onclick = showCart;
+}
+function card(i) {
+  const n = qtyOf(i.id);
+  const img = i.image_url ? '<img class="ph" loading="lazy" src="' + ORIGIN + esc(i.image_url) + '" alt="' + esc(i.name) + '"/>' : '<div class="phx">' + esc(i.name[0] || "B") + '</div>';
+  const ctl = !i.available ? '<span class="na">Not available</span>' : n ? '<div class="qty"><button class="q" data-m="' + i.id + '" aria-label="less">\u2212</button><span class="n">' + n + '</span><button class="q" data-p="' + i.id + '" aria-label="more">+</button></div>' : '<button class="add" data-p="' + i.id + '">ADD +</button>';
+  return '<div class="item ' + (i.available ? "" : "off") + '">' + img + '<div class="info"><div class="name">' + esc(i.name) + (i.is_combo ? '<span class="badge">COMBO</span>' : "") + '</div>' +
+    ((i.combo_items || i.description) ? '<div class="desc">' + esc(i.combo_items || i.description) + '</div>' : "") +
+    '<div class="foot"><span class="price">' + fmt(i.price) + '</span>' + ctl + '</div></div></div>';
+}
+$("q").oninput = e => { q = e.target.value; if (view === "menu") render(); };
+
+function typeOpts() {
+  if (shop.table_number) return '<div class="opt on"><span class="ico">\uD83E\uDE91</span><span><b>Dine-in \u00B7 Table ' + shop.table_number + '</b><small>Food will be served at your table</small></span></div>';
+  const o = (t, ic, title, sub, dis) => '<button class="opt ' + (type === t ? "on" : "") + '" data-t="' + t + '" ' + (dis ? "disabled" : "") + '><span class="ico">' + ic + '</span><span><b>' + title + '</b><small>' + sub + '</small></span></button>';
+  return o("takeaway", "\uD83D\uDECD\uFE0F", "Takeaway", "Pick up from the cafe \u00B7 ready in about " + shop.prep_minutes + " min") +
+    o("delivery", "\uD83D\uDEF5", "Home Delivery", shop.delivery_available ? "Within " + shop.delivery_max_km + " km of the cafe" : "Currently unavailable", !shop.delivery_available) +
+    (shop.delivery_available ? "" : '<div class="muted">Home delivery is currently unavailable. Please choose takeaway or dine-in.</div>');
+}
+function payOpts() {
+  const list = [];
+  if (shop.upi_available) list.push(["upi_online", "\uD83D\uDCF2", "Pay now by UPI", "Scan our QR, then share the screenshot or UTR"]);
+  if (type === "delivery" && shop.cod_enabled) list.push(["cod", "\uD83D\uDCB5", "Cash on Delivery", "Pay cash when your food arrives"]);
+  if (type !== "delivery" && shop.pay_at_cafe_enabled) list.push(["pay_at_cafe", "\uD83C\uDFEA", "Pay at Cafe", "Cash or UPI at the counter"]);
+  if (!list.some(x => x[0] === pay)) pay = list.length ? list[0][0] : "";
+  if (!list.length) return '<div class="err">No payment option is available for this order type right now.</div>';
+  return list.map(([k, ic, t, s]) => '<button class="opt ' + (pay === k ? "on" : "") + '" data-pay="' + k + '"><span class="ico">' + ic + '</span><span><b>' + t + '</b><small>' + s + '</small></span></button>').join("");
+}
+function showCart() {
+  view = "cart"; $("sticky").style.display = "none"; window.scrollTo(0, 0);
+  if (shop.table_number) type = "dine_in"; else if (type === "dine_in" || (type === "delivery" && !shop.delivery_available)) type = "takeaway";
+  const ls = lines();
+  if (!ls.length) return render();
+  const sub = subtotal();
+  const fee = type === "delivery" && quote ? quote.charge : 0;
+  const minOk = type === "dine_in" || !shop.min_order || sub >= shop.min_order;
+  let h = '<button class="link" id="back">\u2190 Back to menu</button><div class="panel"><div class="ptitle">Your order</div>' + ls.map(l =>
+    '<div class="line"><div style="flex:1"><div class="name" style="font-size:15px">' + esc(l.it.name) + '</div><div class="muted">' + fmt(l.it.price) + ' each</div>' +
+    (l.note ? '<div class="muted">\u270E ' + esc(l.note) + '</div>' : "") + '<button class="notebtn" data-note="' + esc(l.key) + '">' + (l.note ? "Edit instruction" : "+ Add instruction") + '</button></div>' +
+    '<div style="text-align:right"><div class="qty"><button class="q" data-lm="' + esc(l.key) + '">\u2212</button><span class="n">' + l.qty + '</span><button class="q" data-lp="' + esc(l.key) + '">+</button></div><div class="price" style="margin-top:6px">' + fmt(l.it.price * l.qty) + '</div></div></div>').join("") + '</div>';
+  h += '<div class="panel"><div class="ptitle">How would you like it?</div><div class="opts">' + typeOpts() + '</div></div>';
+  h += '<div class="panel"><div class="ptitle">Your details</div>' +
+    '<div><label class="l">Name' + (type === "dine_in" ? " (optional)" : " *") + '</label><input id="f_name" maxlength="60" value="' + esc(form.name || "") + '" autocomplete="name"/></div>' +
+    '<div><label class="l">Mobile number' + (type === "dine_in" ? " (optional, to track your order)" : " *") + '</label><input id="f_phone" inputmode="tel" maxlength="14" placeholder="10-digit mobile" value="' + esc(form.phone || "") + '" autocomplete="tel"/></div>';
+  if (type === "delivery") {
+    h += '<div><label class="l">House / Flat no. *</label><input id="f_house" maxlength="80" value="' + esc(form.house || "") + '"/></div>' +
+      '<div><label class="l">Street / Colony *</label><input id="f_street" maxlength="120" value="' + esc(form.street || "") + '"/></div>' +
+      '<div><label class="l">Area *</label><input id="f_area" maxlength="80" value="' + esc(form.area || "") + '"/></div>' +
+      '<div><label class="l">Landmark</label><input id="f_landmark" maxlength="80" value="' + esc(form.landmark || "") + '"/></div>' +
+      '<div><label class="l">Delivery instructions</label><textarea id="f_instr" maxlength="160">' + esc(form.instr || "") + '</textarea></div>' +
+      '<button class="ghost" id="locbtn">' + (quote ? "\uD83D\uDCCD Location shared \u00B7 " + quote.km + " km away" : "\uD83D\uDCCD Share my location (required)") + '</button>' +
+      '<div class="muted">We use your location only to check delivery distance (max ' + shop.delivery_max_km + ' km).</div>';
+  }
+  h += '</div><div class="panel"><div class="ptitle">Payment</div><div class="opts">' + payOpts() + '</div></div>';
+  h += '<div class="panel"><div class="row"><span class="muted">Subtotal</span><span>' + fmt(sub) + '</span></div>' +
+    (type === "delivery" ? '<div class="row"><span class="muted">Delivery charge</span><span>' + (quote ? (quote.charge ? fmt(quote.charge) : "FREE") : "share location") + '</span></div>' : "") +
+    '<div class="row"><span class="muted">Discount</span><span>' + fmt(0) + '</span></div>' +
+    '<div class="row"><b style="font-size:17px">Total</b><b class="price" style="font-size:20px">' + fmt(sub + fee) + '</b></div>' +
+    (minOk ? "" : '<div class="err">Minimum order is ' + fmt(shop.min_order) + '. Add ' + fmt(shop.min_order - sub) + ' more.</div>') +
+    '<div class="err" id="err"></div></div>';
+  $("main").innerHTML = h;
+  $("back").onclick = render;
+  ["name", "phone", "house", "street", "area", "landmark", "instr"].forEach(f => { const el = $("f_" + f); if (el) el.oninput = () => { form[f] = el.value; localStorage.setItem("bk_form", JSON.stringify(form)); }; });
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { type = b.dataset.t; form.type = type; localStorage.setItem("bk_form", JSON.stringify(form)); showCart(); });
+  document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => { pay = b.dataset.pay; showCart(); });
+  document.querySelectorAll("[data-lp]").forEach(b => b.onclick = () => { cart[b.dataset.lp].qty = Math.min(50, cart[b.dataset.lp].qty + 1); saveCart(); quote = null; showCart(); });
+  document.querySelectorAll("[data-lm]").forEach(b => b.onclick = () => { const k = b.dataset.lm; cart[k].qty--; if (cart[k].qty <= 0) delete cart[k]; saveCart(); quote = null; showCart(); });
+  document.querySelectorAll("[data-note]").forEach(b => b.onclick = () => {
+    const k = b.dataset.note, cur = cart[k]; const note = prompt("Instruction for " + item(cur.item_id).name + " (e.g. less sugar, extra spicy)", cur.note || "");
+    if (note === null) return; const nk = cur.item_id + "|" + note.trim().slice(0, 150);
+    delete cart[k]; if (cart[nk]) cart[nk].qty += cur.qty; else cart[nk] = { item_id: cur.item_id, qty: cur.qty, note: note.trim().slice(0, 150) }; saveCart(); showCart();
+  });
+  if ($("locbtn")) $("locbtn").onclick = getLocation;
+  if (type === "delivery" && loc && !quote) fetchQuote();
+  const cta = $("cta");
+  const ready = minOk && pay && (type !== "delivery" || quote);
+  cta.disabled = !ready || placing;
+  cta.textContent = placing ? "Placing your order\u2026" : !pay ? "Choose a payment option" : type === "delivery" && !quote ? "Share location to continue" : "Place Order \u00B7 " + fmt(sub + fee);
+  cta.onclick = placeOrder;
+}
+function getLocation() {
+  if (!navigator.geolocation) return toast("Your browser cannot share location");
+  $("locbtn").textContent = "Getting your location\u2026";
+  navigator.geolocation.getCurrentPosition(p => { loc = { lat: p.coords.latitude, lng: p.coords.longitude }; quote = null; fetchQuote(); },
+    () => { toast("Please allow location access to get delivery"); showCart(); }, { enableHighAccuracy: true, timeout: 15000 });
+}
+async function fetchQuote() {
+  try { quote = await api("/public/quote", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ items: payloadItems(), lat: loc.lat, lng: loc.lng }) }); showCart(); }
+  catch (e) { quote = null; loc = null; showCart(); $("err").textContent = e.message; }
+}
+function payloadItems() { return lines().map(l => ({ item_id: l.item_id, qty: l.qty, note: l.note || "" })); }
+async function placeOrder() {
+  if (placing) return;
+  const g = id => ($("f_" + id) ? $("f_" + id).value.trim() : "");
+  const err = m => { $("err").textContent = m; $("err").scrollIntoView({ block: "center" }); };
+  const phone = g("phone").replace(/\D/g, "");
+  if (type !== "dine_in" && g("name").length < 2) return err("Please enter your name");
+  if ((type !== "dine_in" || phone) && !(phone.length === 10 || (phone.length === 12 && phone.startsWith("91")))) return err("Please enter a valid 10-digit mobile number");
+  if (type === "delivery" && (!g("house") || g("street").length < 2 || g("area").length < 2)) return err("Please fill house no., street and area");
+  if (!pendingUuid) { pendingUuid = uid(); sessionStorage.setItem("bk_uuid_" + CK, pendingUuid); }
+  const body = { client_uuid: pendingUuid, type, table_token: TABLE || null, name: g("name"), phone: g("phone"), items: payloadItems(), payment_method: pay,
+    lat: loc ? loc.lat : null, lng: loc ? loc.lng : null,
+    address: type === "delivery" ? { house: g("house"), street: g("street"), area: g("area"), landmark: g("landmark"), instructions: g("instr") } : null };
+  placing = true; $("cta").disabled = true; $("cta").textContent = "Placing your order\u2026";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const d = await api("/public/online-orders", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+      cart = {}; saveCart(); sessionStorage.removeItem("bk_uuid_" + CK); pendingUuid = ""; placing = false;
+      const saved = JSON.parse(localStorage.getItem(OK) || "[]"); saved.unshift({ token: d.token, n: d.order_number, at: Date.now() }); localStorage.setItem(OK, JSON.stringify(saved.slice(0, 10)));
+      location.hash = "order=" + d.token; return showOrder(d.token);
+    } catch (e) {
+      if (e instanceof TypeError && attempt < 2) { await new Promise(r => setTimeout(r, 1500)); continue; } // network blip: retry same uuid (no duplicates)
+      placing = false; showCart(); err(e instanceof TypeError ? "Network problem. Please check your internet and tap Place Order again." : e.message); return;
+    }
+  }
+}
+
+const STAGES = { delivery: ["placed", "accepted", "preparing", "ready", "out_for_delivery", "delivered"], other: ["placed", "accepted", "preparing", "ready", "completed"] };
+const SLABEL = { placed: "Order placed", accepted: "Accepted by cafe", preparing: "Being prepared", ready: "Ready", out_for_delivery: "Out for delivery", delivered: "Delivered", completed: "Completed", rejected: "Rejected", cancelled: "Cancelled" };
+const PLABEL = { paid: ["Paid", "s-paid"], pending_verification: ["Pending Verification", "s-pend"], awaiting_proof: ["Payment pending", "s-unp"], proof_rejected: ["Proof rejected", "s-bad"], unpaid: ["Unpaid", "s-unp"] };
+const MLABEL = { upi_online: "UPI (online)", cod: "Cash on Delivery", pay_at_cafe: "Pay at Cafe" };
+let pollTimer = null;
+async function showOrder(token) {
+  view = "order"; $("sticky").style.display = "none"; clearTimeout(pollTimer);
+  let o;
+  try { o = await api("/public/online-orders/" + encodeURIComponent(token)); }
+  catch (e) { $("main").innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; pollTimer = setTimeout(() => view === "order" && showOrder(token), 8000); return; }
+  const flow = o.type === "delivery" ? STAGES.delivery : STAGES.other, idx = flow.indexOf(o.stage);
+  const p = PLABEL[o.payment_status] || ["", "s-unp"];
+  let h = '<div class="panel" style="text-align:center"><div class="muted">Order number</div><div class="big" id="order-number">#' + o.order_number + '</div>' +
+    '<div class="muted">' + (o.type === "delivery" ? "Home delivery" : o.type === "takeaway" ? "Takeaway" : "Dine-in \u00B7 Table " + o.table_number) + ' \u00B7 ' + esc(MLABEL[o.payment_method] || "") + '</div>' +
+    '<div><span class="stat ' + p[1] + '" id="pay-status">' + p[0] + '</span></div>' +
+    (o.stage === "rejected" || o.stage === "cancelled" ? '<div class="err">This order was ' + o.stage + (o.reject_reason ? ": " + esc(o.reject_reason) : "") + '</div>' : "") + '</div>';
+  if (idx >= 0) h += '<div class="panel"><div class="ptitle">Status</div><div class="steps" id="order-stage">' + flow.map((s, i) => '<div class="step ' + (i < idx ? "done" : i === idx ? "cur done" : "") + '"><span class="dot"></span>' + SLABEL[s] + '</div>').join("") + '</div>' +
+    (o.stage === "placed" ? '<div class="muted">Waiting for the cafe to accept your order\u2026</div>' : "") + '</div>';
+  if (o.payment_method === "upi_online" && o.payment_status !== "paid" && idx >= 0) {
+    h += '<div class="panel"><div class="ptitle">Pay ' + fmt(o.total) + ' by UPI</div>' + (shop.upi_qr_url ? '<img class="qr" src="' + ORIGIN + esc(shop.upi_qr_url) + '" alt="UPI QR"/>' : "") +
+      (shop.upi_id ? '<div class="muted" style="text-align:center">UPI ID: <b>' + esc(shop.upi_id) + '</b></div>' : "") +
+      '<div class="muted">1. Scan the QR in any UPI app (GPay, PhonePe, Paytm) and pay exactly <b>' + fmt(o.total) + '</b>.<br/>2. Upload the payment screenshot and/or enter the UTR number below.</div>' +
+      (o.payment_status === "pending_verification" ? '<div class="ok">\u2713 Proof received. The cafe will verify your payment shortly.</div>' : "") +
+      (o.payment_status === "proof_rejected" ? '<div class="err">Payment proof was not accepted' + (o.proof_note ? ": " + esc(o.proof_note) : "") + '. Please upload again.</div>' : "") +
+      '<div><label class="l">UTR / reference number</label><input id="utr" maxlength="30" placeholder="12-digit UTR"/></div>' +
+      '<div><label class="l">Payment screenshot</label><input id="shot" type="file" accept="image/jpeg,image/png,image/webp"/></div>' +
+      '<button class="ghost" id="sendProof">Submit payment proof</button><div class="err" id="perr"></div></div>';
+  }
+  h += '<div class="panel"><div class="ptitle">Order summary</div>' + o.items.map(i => '<div class="row"><span>' + (i.is_fee ? esc(i.name) : i.qty + " \u00D7 " + esc(i.name)) + (i.note ? '<br/><span class="muted">\u270E ' + esc(i.note) + '</span>' : "") + '</span><span>' + fmt(i.price * i.qty) + '</span></div>').join("") +
+    (o.discount ? '<div class="row"><span class="muted">Discount</span><span>\u2212' + fmt(o.discount) + '</span></div>' : "") +
+    '<div class="row"><b>Total</b><b class="price">' + fmt(o.total) + '</b></div>' +
+    (o.payment_method !== "upi_online" && o.payment_status !== "paid" ? '<div class="muted">' + (o.payment_method === "cod" ? "Please keep cash ready at delivery." : "Please pay at the counter.") + '</div>' : "") +
+    '<div class="muted">This page updates automatically. Save your order number to track it later.</div></div>';
+  $("main").innerHTML = h;
+  if ($("sendProof")) $("sendProof").onclick = () => sendProof(token);
+  const cta = $("cta"); cta.disabled = false; cta.textContent = "Order Something Else"; cta.onclick = () => { location.hash = ""; render(); };
+  const final = ["delivered", "completed", "rejected", "cancelled"].includes(o.stage) && o.payment_status === "paid" || ["rejected", "cancelled"].includes(o.stage);
+  if (!final) pollTimer = setTimeout(() => view === "order" && !document.activeElement.matches("input") && showOrder(token), 8000);
+}
+async function sendProof(token) {
+  const utr = $("utr").value.trim(), f = $("shot").files[0];
+  if (!utr && !f) return $("perr").textContent = "Enter the UTR number or choose a screenshot";
+  if (f && f.size > 5 * 1024 * 1024) return $("perr").textContent = "Screenshot must be under 5 MB";
+  const fd = new FormData(); fd.append("utr", utr); if (f) fd.append("file", f);
+  $("sendProof").disabled = true; $("sendProof").textContent = "Uploading\u2026";
+  try { await api("/public/online-orders/" + encodeURIComponent(token) + "/proof", { method: "POST", body: fd }); toast("Payment proof sent \u2713"); showOrder(token); }
+  catch (e) { $("perr").textContent = e instanceof TypeError ? "Network problem. Please try again." : e.message; $("sendProof").disabled = false; $("sendProof").textContent = "Submit payment proof"; }
+}
+function showTrack() {
+  view = "track"; $("sticky").style.display = "none"; location.hash = "track";
+  const saved = JSON.parse(localStorage.getItem(OK) || "[]");
+  $("main").innerHTML = '<button class="link" id="back">\u2190 Back to menu</button><div class="panel"><div class="ptitle">Track your order</div>' +
+    '<div><label class="l">Order number</label><input id="t_no" inputmode="numeric" placeholder="e.g. 12"/></div>' +
+    '<div><label class="l">Mobile number used for the order</label><input id="t_ph" inputmode="tel" maxlength="14"/></div><div class="err" id="terr"></div></div>' +
+    (saved.length ? '<div class="panel"><div class="ptitle">Orders on this phone</div>' + saved.map(s => '<button class="opt" data-tok="' + esc(s.token) + '"><span class="ico">\uD83E\uDDFE</span><span><b>Order #' + s.n + '</b><small>' + new Date(s.at).toLocaleString("en-IN") + '</small></span></button>').join("") + '</div>' : "");
+  $("back").onclick = () => { location.hash = ""; render(); };
+  document.querySelectorAll("[data-tok]").forEach(b => b.onclick = () => { location.hash = "order=" + b.dataset.tok; showOrder(b.dataset.tok); });
+  const cta = $("cta"); cta.disabled = false; cta.textContent = "Check Status";
+  cta.onclick = async () => {
+    try { const d = await api("/public/track", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ order_number: parseInt($("t_no").value, 10) || 0, phone: $("t_ph").value }) });
+      location.hash = "order=" + d.token; showOrder(d.token); } catch (e) { $("terr").textContent = e.message; }
+  };
+}
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (!h && view !== "menu") render(); });
+load();
+</script>
+</body></html>
