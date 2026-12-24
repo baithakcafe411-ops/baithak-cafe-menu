@@ -178,9 +178,17 @@ function render() {
   cta.disabled = n === 0; cta.textContent = n ? "View Cart \u00B7 " + n + " item" + (n > 1 ? "s" : "") + " \u00B7 " + fmt(subtotal()) : "Your cart is empty";
   cta.onclick = showCart;
 }
+// Missing image (404/expired) → swap in the same letter placeholder used when
+// an item has no photo, instead of the browser's broken-image icon.
+function imgFail(el) {
+  const d = document.createElement("div");
+  d.className = "phx";
+  d.textContent = (el.alt || "B")[0] || "B";
+  el.replaceWith(d);
+}
 function card(i) {
   const n = qtyOf(i.id);
-  const img = i.image_url ? '<img class="ph" loading="lazy" src="' + ORIGIN + esc(i.image_url) + '" alt="' + esc(i.name) + '"/>' : '<div class="phx">' + esc(i.name[0] || "B") + '</div>';
+  const img = i.image_url ? '<img class="ph" loading="lazy" src="' + ORIGIN + esc(i.image_url) + '" alt="' + esc(i.name) + '" onerror="imgFail(this)"/>' : '<div class="phx">' + esc(i.name[0] || "B") + '</div>';
   const ctl = !i.available ? '<span class="na">Not available</span>' : n ? '<div class="qty"><button class="q" data-m="' + i.id + '" aria-label="less">\u2212</button><span class="n">' + n + '</span><button class="q" data-p="' + i.id + '" aria-label="more">+</button></div>' : '<button class="add" data-p="' + i.id + '">ADD +</button>';
   return '<div class="item ' + (i.available ? "" : "off") + '">' + img + '<div class="info"><div class="name">' + esc(i.name) + (i.is_combo ? '<span class="badge">COMBO</span>' : "") + '</div>' +
     ((i.combo_items || i.description) ? '<div class="desc">' + esc(i.combo_items || i.description) + '</div>' : "") +
